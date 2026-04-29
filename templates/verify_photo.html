@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Face Photo</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="site-bg"></div>
+    <main class="layout-shell">
+        <section class="form-layout">
+            <div class="panel-card form-panel">
+                <div class="eyebrow">Verification Console</div>
+                <h1>Check a face against saved student vectors</h1>
+                <p class="lead">Upload a clear face photo and the app will compare it against the existing records already captured from registration.</p>
+                <form method="POST" enctype="multipart/form-data" class="stack-form">
+                    <label class="field-label" for="photo">Face Photo</label>
+                    <input id="photo" type="file" name="photo" accept="image/*" required>
+                    <button type="submit">Run Verification</button>
+                </form>
+                <a class="small-link" href="/">Back to Home</a>
+            </div>
+            <aside class="panel-card side-note">
+                <div class="feature-icon icon-verify"></div>
+                <h2>Best results</h2>
+                <ul class="clean-list">
+                    <li>Use one front-facing face in the image.</li>
+                    <li>Avoid heavy blur, shadow, or partial crop.</li>
+                    <li>Higher similarity means a stronger identity match.</li>
+                </ul>
+            </aside>
+        </section>
+    </main>
+</body>
+</html>

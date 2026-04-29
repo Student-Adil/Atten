@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Attendance</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="site-bg"></div>
+    <main class="layout-shell">
+        <section class="form-layout preview-layout">
+            <div class="panel-card form-panel">
+                <div class="eyebrow">Attendance Console</div>
+                <h1>Choose a camera and start recognition</h1>
+                <p class="lead">Select a camera, confirm the live preview on this page, and then launch attendance recognition.</p>
+                <form method="POST" class="stack-form camera-form" data-camera-form>
+                    <label class="field-label" for="camera_source">Camera Source</label>
+                    <select id="camera_source" name="camera_source" class="select-input" data-camera-source>
+                        <option value="webcam">Laptop Webcam</option>
+                        <option value="phone">Phone Camera URL</option>
+                    </select>
+
+                    <label class="field-label" for="camera_url">Phone Camera URL</label>
+                    <input id="camera_url" type="text" name="camera_url" placeholder="Example: http://192.168.1.5:8080/video" data-camera-url>
+
+                    <button type="button" class="cta-button ghost preview-button" data-start-preview>Start Preview</button>
+                    <button type="submit">Start Live Attendance</button>
+                </form>
+                <a class="small-link" href="/">Back to Home</a>
+            </div>
+            <aside class="panel-card preview-panel">
+                <div class="feature-icon icon-dashboard"></div>
+                <h2>Live preview</h2>
+                <p class="lead preview-status" data-preview-status>Start a preview first so you can confirm the camera feed before recognition begins.</p>
+                <div class="camera-stage">
+                    <video class="camera-feed" data-webcam-preview autoplay muted playsinline></video>
+                    <img class="camera-feed phone-feed hidden" data-phone-preview alt="Phone camera stream preview">
+                    <div class="camera-placeholder" data-camera-placeholder>Camera preview will appear here.</div>
+                </div>
+                <ul class="clean-list">
+                    <li>Install an app like IP Webcam or DroidCam on your phone for phone mode.</li>
+                    <li>Keep phone and laptop on the same Wi-Fi network.</li>
+                    <li>Browser preview helps confirm the feed before the backend capture starts.</li>
+                </ul>
+            </aside>
+        </section>
+    </main>
+    <script src="/static/script.js"></script>
+</body>
+</html>

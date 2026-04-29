@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="site-bg"></div>
+    <main class="layout-shell wide">
+        <section class="section-header">
+            <div>
+                <div class="eyebrow">Operations Dashboard</div>
+                <h1>Student records, face samples, and attendance activity.</h1>
+                <p class="lead">This view combines the face-vector database with the attendance log so you can review both identity data and class activity.</p>
+            </div>
+            <div class="action-row compact">
+                <a class="cta-button ghost" href="/">Home</a>
+                <a class="cta-button ghost" href="/register">Register</a>
+                <a class="cta-button ghost" href="/verify-photo">Verify</a>
+            </div>
+        </section>
+
+        <section class="metrics-grid four-up">
+            <article class="metric-card accent-cyan">
+                <div class="metric-label">Students</div>
+                <div class="metric-number">{{ summary.student_total }}</div>
+                <p>Profiles saved in the vector database.</p>
+            </article>
+            <article class="metric-card accent-gold">
+                <div class="metric-label">Records</div>
+                <div class="metric-number">{{ summary.record_total }}</div>
+                <p>Total attendance events available for review.</p>
+            </article>
+            <article class="metric-card accent-emerald">
+                <div class="metric-label">Present Today</div>
+                <div class="metric-number">{{ summary.present_today }}</div>
+                <p>Students recognized during today’s session.</p>
+            </article>
+            <article class="metric-card accent-rose">
+                <div class="metric-label">Absent Today</div>
+                <div class="metric-number">{{ summary.absent_today }}</div>
+                <p>Students marked absent in today’s logs.</p>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <div class="panel-card student-panel">
+                <div class="panel-heading">
+                    <div>
+                        <div class="eyebrow">Student Records</div>
+                        <h2>Registered students</h2>
+                    </div>
+                    <span class="mini-chip">{{ students|length }} profiles</span>
+                </div>
+                {% if students %}
+                <div class="student-grid">
+                    {% for student in students %}
+                    <article class="student-card">
+                        <div class="student-top">
+                            {% if student.photo_url %}
+                            <img class="student-photo" src="{{ student.photo_url }}" alt="{{ student.student_name }}">
+                            {% else %}
+                            <div class="student-photo placeholder">{{ student.student_name[0] if student.student_name else "?" }}</div>
+                            {% endif %}
+                            <div>
+                                <h3>{{ student.student_name }}</h3>
+                                <p class="student-id">{{ student.student_id }}</p>
+                            </div>
+                        </div>
+                        <div class="tag-row">
+                            <span class="status-pill">{{ student.today_status }}</span>
+                            <span class="soft-pill">{{ student.sample_count }} samples</span>
+                        </div>
+                        <div class="student-meta-grid">
+                            <div>
+                                <small>Present</small>
+                                <strong>{{ student.present_count }}</strong>
+                            </div>
+                            <div>
+                                <small>Absent</small>
+                                <strong>{{ student.absent_count }}</strong>
+                            </div>
+                            <div>
+                                <small>Last Status</small>
+                                <strong>{{ student.last_status }}</strong>
+                            </div>
+                            <div>
+                                <small>Last Seen</small>
+                                <strong>{{ student.last_seen or "No record" }}</strong>
+                            </div>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="empty-state">No students are registered yet. Add a student to create the first vector profile.</p>
+                {% endif %}
+            </div>
+
+            <div class="panel-card activity-panel">
+                <div class="panel-heading">
+                    <div>
+                        <div class="eyebrow">Recent Activity</div>
+                        <h2>Latest attendance log</h2>
+                    </div>
+                    <span class="mini-chip">{% if use_mongodb %}Mongo + CSV{% else %}CSV mode{% endif %}</span>
+                </div>
+                {% if records %}
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in records %}
+                            <tr>
+                                <td>{{ row.student_id }}</td>
+                                <td>{{ row.student_name }}</td>
+                                <td>{{ row.date }}</td>
+                                <td>{{ row.time }}</td>
+                                <td><span class="status-pill compact {{ 'is-present' if row.status == 'Present' else 'is-absent' }}">{{ row.status }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="empty-state">No attendance records yet. Start a recognition session to populate this timeline.</p>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>

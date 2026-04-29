@@ -1,0 +1,25 @@
+{
+	"folders": [
+		{
+			"path": "../../.git"
+		},
+		{
+			"path": "../../__pycache__"
+		},
+		{
+			"path": "../../attendance"
+		},
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../static"
+		},
+		{
+			"path": "../../templates"
+		},
+		{
+			"path": "../../trainer"
+		}
+	]
+}

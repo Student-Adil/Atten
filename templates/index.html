@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision Attendance Hub</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="site-bg"></div>
+    <main class="layout-shell">
+        <section class="hero-panel">
+            <div class="hero-copy">
+                <div class="eyebrow">Face Vector Attendance Platform</div>
+                <h1>Run attendance with stored face vectors, live camera matching, and a cleaner command center.</h1>
+                <p class="lead">Built for registration, live recognition, photo verification, and student record tracking in one place.</p>
+                <div class="action-row">
+                    <a class="cta-button" href="/register">Register Student</a>
+                    <a class="cta-button ghost" href="/attendance">Start Attendance</a>
+                    <a class="cta-button ghost" href="/verify-photo">Verify Photo</a>
+                    <a class="cta-button ghost" href="/dashboard">Open Dashboard</a>
+                </div>
+            </div>
+            <div class="hero-aside">
+                <div class="info-frame">
+                    <div class="frame-icon icon-grid"></div>
+                    <div>
+                        <div class="frame-title">Today</div>
+                        <div class="frame-value">{{ current_date }}</div>
+                    </div>
+                </div>
+                <div class="info-frame">
+                    <div class="frame-icon icon-clock"></div>
+                    <div>
+                        <div class="frame-title">Current Time</div>
+                        <div class="frame-value">{{ current_time }}</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="metrics-grid">
+            <article class="metric-card accent-cyan">
+                <div class="metric-head">
+                    <span class="metric-label">Students Registered</span>
+                    <span class="mini-chip">Vectors</span>
+                </div>
+                <div class="metric-number">{{ student_count }}</div>
+                <p>Student records saved in the local face-vector database.</p>
+            </article>
+            <article class="metric-card accent-gold">
+                <div class="metric-head">
+                    <span class="metric-label">Attendance Records</span>
+                    <span class="mini-chip">Logs</span>
+                </div>
+                <div class="metric-number">{{ attendance_count }}</div>
+                <p>Recognized attendance entries across CSV or Mongo-backed sessions.</p>
+            </article>
+            <article class="metric-card accent-rose">
+                <div class="metric-head">
+                    <span class="metric-label">Recognition Engine</span>
+                    <span class="mini-chip">Live</span>
+                </div>
+                <div class="metric-text">YuNet + SFace</div>
+                <p>Free OpenCV models for detection, embeddings, and identity matching.</p>
+            </article>
+        </section>
+
+        <section class="feature-strip">
+            <article class="feature-card">
+                <div class="feature-icon icon-face"></div>
+                <h2>Face Vector Registration</h2>
+                <p>Capture multiple webcam frames, generate embeddings, and store one refined vector per student.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon icon-verify"></div>
+                <h2>Photo Verification</h2>
+                <p>Upload any face image and compare it against already captured student records.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon icon-dashboard"></div>
+                <h2>Student Dashboard</h2>
+                <p>Review recognition samples, activity history, today status, and attendance totals in one screen.</p>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Settings</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="site-bg"></div>
+    <main class="layout-shell">
+        <section class="form-layout">
+            <div class="panel-card form-panel">
+                <div class="eyebrow">System Configuration</div>
+                <h1>Storage and environment setup</h1>
+                <p class="lead">MongoDB is optional in this project. The app can run fully with the local vector database and CSV attendance logs, or it can also store attendance in MongoDB Atlas.</p>
+                <div class="info-block">
+                    <h2>Current status</h2>
+                    <p><span class="status-pill compact {{ 'is-present' if use_mongodb else 'is-absent' }}">{{ "Connected" if use_mongodb else "CSV fallback" }}</span></p>
+                </div>
+                <div class="info-block">
+                    <h2>PowerShell</h2>
+                    <div class="code-block">$env:MONGO_URI="mongodb+srv://username:password@cluster.mongodb.net/AI_Attendance?retryWrites=true&amp;w=majority"</div>
+                </div>
+                <div class="info-block">
+                    <h2>.env file</h2>
+                    <div class="code-block">MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/AI_Attendance?retryWrites=true&amp;w=majority</div>
+                </div>
+                <a class="small-link" href="/">Back to Home</a>
+            </div>
+            <aside class="panel-card side-note">
+                <div class="feature-icon icon-dashboard"></div>
+                <h2>Recommended stack</h2>
+                <ul class="clean-list">
+                    <li>SQLite for student vector records</li>
+                    <li>CSV for portable attendance exports</li>
+                    <li>MongoDB only if you want cloud-backed logs</li>
+                </ul>
+            </aside>
+        </section>
+    </main>
+</body>
+</html>
